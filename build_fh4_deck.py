@@ -20,6 +20,18 @@ shutil.copy(SRC, OUT)
 prs = Presentation(OUT)
 assert len(prs.slides) == 8, len(prs.slides)
 
+# COVER FIX (8 Dec): the template's gold dividers were designed for single-line
+# values. The two-line title's second line ("Skill, Not College Name", box y=3.32)
+# had its glyphs struck through by the title divider at y=3.45. Move that divider
+# down to 3.58 and shift the whole college block down 0.10" to keep the spacing.
+for _sh in prs.slides[0].shapes:
+    if _sh.name == "Shape 11":    # divider under Problem Statement Title
+        _sh.top = Inches(3.58)
+    elif _sh.name == "Text 12":   # "College / City" label
+        _sh.top = Inches(3.90)
+    elif _sh.name == "Shape 13":  # divider under College / City
+        _sh.top = Inches(4.50)
+
 
 def tb(slide, x, y, w, h, text, size, bold, font="Calibri"):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
@@ -62,10 +74,10 @@ def arrow(slide, x, y, w=0.32, h=0.30):
 s = prs.slides[0]
 tb(s, 6.00, 1.22, 3.40, 0.30, "abhiyadavj2006", 14, True)
 tb(s, 6.00, 2.14, 3.40, 0.30, "FINAL HOUR · FH-4", 12, True)
-tb(s, 6.00, 3.08, 3.40, 0.30, "Proof Over Pedigree", 12, True)
-tb(s, 6.00, 3.32, 3.40, 0.30, "Skill, Not College Name", 12, True)
-tb(s, 6.00, 4.48, 3.40, 0.30, "Goel Institute of Technology and", 12, True)
-tb(s, 6.00, 4.72, 3.40, 0.30, "Management, Lucknow", 12, True)
+tb(s, 6.00, 3.04, 3.40, 0.30, "Proof Over Pedigree", 12, True)
+tb(s, 6.00, 3.26, 3.40, 0.30, "Skill, Not College Name", 12, True)
+tb(s, 6.00, 4.58, 3.40, 0.30, "Goel Institute of Technology and", 12, True)
+tb(s, 6.00, 4.82, 3.40, 0.30, "Management, Lucknow", 12, True)
 tb(s, 6.00, 5.08, 3.40, 0.45,
    "Abhi Yadav (Leader) · Tejasvi Yadav · Himratna Patel · Piyush Giri", 10, False)
 
